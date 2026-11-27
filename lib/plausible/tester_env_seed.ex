@@ -31,7 +31,7 @@ defmodule Plausible.TesterEnvSeed do
     15 = IngestRepo.aggregate(from(e in "events_v2", where: e.site_id == ^site.id), :count)
     12 = IngestRepo.aggregate(from(s in "sessions_v2", where: s.site_id == ^site.id), :count)
 
-    [{"Direct", 4}, {"GitHub", 3}, {"Google", 5}] =
+    [{"", 4}, {"GitHub", 3}, {"Google", 5}] =
       IngestRepo.all(
         from(s in "sessions_v2",
           where: s.site_id == ^site.id,
@@ -73,10 +73,10 @@ defmodule Plausible.TesterEnvSeed do
       {"/", "GitHub", "github.com", "Referral"},
       {"/products/aurora-lamp", "GitHub", "github.com", "Referral"},
       {"/newsletter", "GitHub", "github.com", "Referral"},
-      {"/", "Direct", "", ""},
-      {"/shipping", "Direct", "", ""},
-      {"/checkout/complete", "Direct", "", ""},
-      {"/checkout/complete", "Direct", "", ""}
+      {"/", "", "", ""},
+      {"/shipping", "", "", ""},
+      {"/checkout/complete", "", "", ""},
+      {"/checkout/complete", "", "", ""}
     ]
 
     sessions =
@@ -158,7 +158,7 @@ defmodule Plausible.TesterEnvSeed do
       site_id: site_id, user_id: 1000 + index, session_id: 2000 + index, hostname: @domain,
       timestamp: timestamp, start: timestamp, is_bounce: true, entry_page: path, exit_page: path,
       exit_page_hostname: @domain, pageviews: 1, events: if(index in [3, 7, 10], do: 1, else: 0),
-      duration: 45, sign: 1, referrer: if(source == "Direct", do: "", else: "https://#{utm_source}/"),
+      duration: 45, sign: 1, referrer: if(source == "", do: "", else: "https://#{utm_source}/"),
       referrer_source: source, country_code: "US", screen_size: "Desktop", operating_system: "Mac",
       browser: "Chrome", utm_medium: "", utm_source: utm_source, utm_campaign: "",
       browser_version: "128", operating_system_version: "14", subdivision1_code: "US-CA",
@@ -171,7 +171,7 @@ defmodule Plausible.TesterEnvSeed do
     %{
       site_id: site_id, user_id: 1000 + index, session_id: 2000 + index, hostname: @domain,
       timestamp: NaiveDateTime.add(timestamp(index), if(name == "pageview", do: 0, else: 15)),
-      name: name, pathname: path, referrer: if(source == "Direct", do: "", else: "https://#{utm_source}/"),
+      name: name, pathname: path, referrer: if(source == "", do: "", else: "https://#{utm_source}/"),
       referrer_source: source, country_code: "US", screen_size: "Desktop", operating_system: "Mac",
       browser: "Chrome", utm_medium: "", utm_source: utm_source, utm_campaign: "",
       "meta.key": [], "meta.value": [], browser_version: "128", operating_system_version: "14",

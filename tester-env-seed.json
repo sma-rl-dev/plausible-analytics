@@ -12,7 +12,7 @@
     },
     "northstar-sources": {
       "status": "present",
-      "evidence": "Fixed session sources are Google (5), Direct (4), and GitHub (3)."
+      "evidence": "Fixed session sources are Google (5) and GitHub (3), plus 4 direct visits stored with empty source, shown as 'Direct / None'."
     },
     "northstar-editor": {
       "status": "present",
